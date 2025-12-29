@@ -1,0 +1,26 @@
+name = "playerdens"
+compatibility_date = "2024-12-18"
+pages_build_output_dir = "./dist"
+
+# D1 데이터베이스 바인딩
+[[d1_databases]]
+binding = "DB"
+database_name = "playerdens-db"
+database_id = "" # Cloudflare 대시보드에서 생성 후 ID 입력
+
+# 환경 변수 (로컬 개발용)
+[vars]
+ENVIRONMENT = "development"
+
+# KV 네임스페이스 (IGDB 토큰 캐싱용)
+[[kv_namespaces]]
+binding = "TOKEN_CACHE"
+id = "" # Cloudflare 대시보드에서 생성 후 ID 입력
+
+# 프로덕션 환경 설정
+[env.production]
+vars = { ENVIRONMENT = "production" }
+
+# IGDB API 인증 정보 (Cloudflare 대시보드에서 설정)
+# IGDB_CLIENT_ID = "your-twitch-client-id"
+# IGDB_CLIENT_SECRET = "your-twitch-client-secret"
